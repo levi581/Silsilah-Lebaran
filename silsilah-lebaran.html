@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#134e4a">
+<title>Silsilah Keluarga & Kontak Lebaran</title>
+<style>
+/* ===== Token warna: hijau ketupat + emas Lebaran ===== */
+:root{--g:#0f766e;--g2:#134e4a;--gold:#b7791f;--bg:#f1f5f3;--tx:#1f2937;--mu:#64706c;--bd:#dde5e1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:84px;font-size:15px}
+header{background:linear-gradient(135deg,var(--g2),var(--g));color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:20}
+header h1{font-size:17px}header p{font-size:12px;opacity:.85}
+main{max-width:760px;margin:0 auto;padding:12px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav button{flex:1;border:0;background:none;padding:9px 4px;font-size:11px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button span{font-size:20px}nav button.on{color:var(--g);font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f6c453;outline-offset:1px}
+/* tombol umum */
+.bt,.pri,.sec,.dng,.seg button{border:1px solid var(--bd);background:#fff;border-radius:10px;padding:9px 12px;font-size:14px;cursor:pointer;text-decoration:none;color:var(--tx);display:inline-block;text-align:center}
+.pri,.seg button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.dng{background:#b91c1c;color:#fff;border-color:#b91c1c}
+.seg{display:flex;gap:6px;margin-bottom:10px}.seg button{flex:1}
+.tb{display:flex;margin-bottom:6px}.tb .pri{flex:1}
+/* kartu anggota & pohon */
+.pc{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin-top:6px}
+.pc.dead{border-left:5px solid #000;background:#f4f4f4}.pc.dead .av{filter:grayscale(1)}
+.av{border-radius:50%;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.inf{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.inf b{font-size:14px;overflow-wrap:anywhere}.inf small{color:var(--mu);font-size:12px}
+.rib{align-self:flex-start;background:#000;color:#fff;font-size:11px;padding:1px 8px;border-radius:99px;margin-top:2px}
+.ib{border:0;background:#e9f2ef;border-radius:8px;width:34px;height:34px;cursor:pointer;flex:none}
+.tg{border:0;background:none;color:var(--g);font-size:12px;padding:6px 2px;cursor:pointer}
+.br{margin:6px 0 0 6px;padding-left:8px;border-left:2px dashed var(--gold)}
+.lb{font-size:12px;font-weight:700;color:var(--gold);margin-top:4px}
+.kd{margin-left:4px;padding-left:8px;border-left:2px solid #9ccbc3}
+/* bagan pohon visual: akar di atas, cabang ke bawah */
+.tb{gap:6px}
+.hint{font-size:12px;color:var(--mu);margin:2px 0 6px}
+.tw{overflow:auto;padding:6px 0 16px;-webkit-overflow-scrolling:touch}
+.tr{width:max-content;margin:0 auto;padding:0 12px}
+.tr ul{list-style:none;display:flex;justify-content:center;padding-top:22px;position:relative}
+.tr>ul{padding-top:0}
+.tr li{position:relative;display:flex;flex-direction:column;align-items:center;padding:22px 6px 0}
+.tr>ul>li{padding-top:0}
+.tr li::before,.tr li::after{content:'';position:absolute;top:0;right:50%;width:50%;height:22px;border-top:2px solid #8fc3ba}
+.tr li::after{right:auto;left:50%;border-left:2px solid #8fc3ba}
+.tr li:only-child::before,.tr li:only-child::after{display:none}
+.tr li:only-child{padding-top:0}
+.tr li:first-child::before,.tr li:last-child::after{border:0 none}
+.tr li:last-child::before{border-right:2px solid #8fc3ba;border-radius:0 8px 0 0}
+.tr li:first-child::after{border-radius:8px 0 0 0}
+.tr ul ul::before{content:'';position:absolute;top:0;left:50%;border-left:2px solid #8fc3ba;height:22px}
+.cp{display:flex;gap:6px;align-items:flex-start}
+.tc{width:104px;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;cursor:pointer}
+.cp .tc+.tc{border-color:var(--gold);border-style:dashed}
+.tc em{font-style:normal;font-size:10px;font-weight:700;color:var(--gold)}
+.tc b{font-size:12.5px;line-height:1.2;overflow-wrap:anywhere}
+.tc small{font-size:10px;color:var(--mu);line-height:1.2;overflow-wrap:anywhere}
+.tc.dead{background:#f0f0f0;border-top:4px solid #000}.tc.dead .av{filter:grayscale(1)}
+.tc .rib{font-size:10px;padding:1px 6px;align-self:center}
+.tgl{border:0;background:#dcece9;color:var(--g);border-radius:99px;font-size:11px;padding:3px 10px;margin-top:5px;cursor:pointer}
+.mar{font-size:11px;font-weight:700;color:var(--gold);padding:4px 0}
+.seg button{padding:9px 6px;font-size:13px}
+.tr>ul+ul{margin-top:18px;padding-top:18px;border-top:1px dashed var(--bd)}
+/* kontak */
+.pg{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:10px;margin:8px 0}
+.bar{height:10px;background:#e5e7eb;border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#d4a017)}
+.ct{display:flex;gap:10px;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:10px;margin-top:8px}
+.ct.ok{background:#ecfdf5;border-color:#6ee7b7}
+.ac{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.ac .bt{padding:6px 10px;font-size:13px}
+.wa{background:#16a34a;color:#fff;border-color:#16a34a}.ck{font-size:13px;display:flex;gap:4px;align-items:center}
+.ck input{width:auto}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;font-size:15px;background:#fff;font-family:inherit}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* kelola data */
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:10px}
+.card h3{font-size:15px;margin-bottom:4px}.card p{color:var(--mu);font-size:13px;margin-bottom:10px}.card button{width:100%}
+.empty{text-align:center;color:var(--mu);padding:24px}
+/* modal */
+#md{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:none;align-items:flex-end;justify-content:center}
+#md.show{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+.sheet label{display:block;font-size:12px;color:var(--mu);margin:10px 0 3px}
+.sr{display:flex;gap:6px;margin-bottom:6px}.sr select{flex:1}
+.pv{display:flex;gap:10px;align-items:center}
+.acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.acts button{flex:1}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000;color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;z-index:60;max-width:90%}
+@media(min-width:600px){#md{align-items:center}.sheet{border-radius:18px}}
+</style>
+</head>
+<body>
+<header><h1>🌙 Silsilah & Silaturahmi Lebaran</h1><p>Catat keluarga, jangan lewatkan satu pun kerabat</p></header>
+<main id="main"></main>
+<nav>
+  <button data-a="tab" data-t="tree"><span>🌳</span>Pohon Silsilah</button>
+  <button data-a="tab" data-t="contacts"><span>💬</span>Kontak Lebaran</button>
+  <button data-a="tab" data-t="manage"><span>⚙️</span>Kelola Data</button>
+</nav>
+<div id="md"></div>
+<div id="toast" class="toast" style="display:none"></div>
+
+<script>
+/* ===== Konstanta & state ===== */
+const KEY='silsilahLebaran_v1';
+const GEN={buyut:'Buyut',kakek:'Kakek/Nenek',ortu:'Orang Tua/Paman/Bibi',sepupu:'Saudara/Sepupu',anak:'Anak/Keponakan',lain:'Kerabat Lain'};
+const RANK=Object.keys(GEN);
+let S,tab='tree',side='ayah',q='',fg='',editId='',tmpPhoto='';
+const collapsed=new Set();
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=id=>S.people.find(p=>p.id===id);
+const uid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2800)}
+
+/* Normalisasi 1 anggota agar data impor/lama selalu punya struktur lengkap.
+   f = ID ayah, m = ID ibu, sp = daftar ID pasangan (berurutan) */
+function norm(p){return{id:String(p.id),name:String(p.name||'?'),nick:p.nick||'',g:p.g==='P'?'P':'L',gen:GEN[p.gen]?p.gen:'sepupu',side:['ibu','lain'].includes(p.side)?p.side:'ayah',rel:p.rel||'',f:p.f||'',m:p.m||'',sp:Array.isArray(p.sp)?p.sp.map(String):[],alive:p.alive!==false,wa:p.wa||'',city:p.city||'',photo:p.photo||''}}
+
+/* ===== Data contoh: Buyut -> Kakek beristri 2 -> anak -> cucu -> cicit ===== */
+function sample(){
+  const P=(id,name,nick,g,gen,side,f,m,sp,alive,wa,city)=>({id,name,nick,g,gen,side,f,m,sp,alive,wa,city,photo:''});
+  return{contacted:{},people:[
+    P('p1','H. Abdul Rahman','Buyut Rahman','L','buyut','ayah','','',['p2'],false,'','Kisaran'),
+    P('p2','Hj. Siti Maryam','Buyut Siti','P','buyut','ayah','','',['p1'],false,'','Kisaran'),
+    P('p3','H. Muhammad Yusuf','Kakek Yusuf','L','kakek','ayah','p1','p2',['p4','p5'],false,'','Kisaran'),
+    P('p4','Hj. Aminah','Nenek Aminah (istri 1)','P','kakek','ayah','','',['p3'],false,'','Kisaran'),
+    P('p5','Hj. Rukiah','Nenek Rukiah (istri 2)','P','kakek','ayah','','',['p3'],true,'628126000001','Kisaran'),
+    P('p6','Ahmad Fauzi','Ayah','L','ortu','ayah','p3','p4',['p7'],true,'628126000002','Medan'),
+    P('p7','Salma Rahayu','Ibu','P','ortu','ibu','p12','p13',['p6'],true,'628126000003','Medan'),
+    P('p8','Hasan Basri','Pakcik Hasan','L','ortu','ayah','p3','p4',['p9'],true,'628126000004','Binjai'),
+    P('p9','Nurhayati','Makcik Nur','P','ortu','ayah','','',['p8'],true,'628126000005','Binjai'),
+    P('p10','Fatimah Zahra','Makwo Fatimah','P','ortu','ayah','p3','p5',[],true,'628126000006','Tebing Tinggi'),
+    P('p11','Ibrahim Malik','Pakcik Ibrahim','L','ortu','ayah','p3','p5',[],true,'6281260000007','Pekanbaru'),
+    P('p12','H. Sulaiman','Kakek Sulaiman','L','kakek','ibu','','',['p13'],false,'','Kisaran'),
+    P('p13','Hj. Halimah','Nenek Halimah','P','kakek','ibu','','',['p12'],true,'6281260000008','Kisaran'),
+    P('p14','Rudi Hartono','Paman Rudi','L','ortu','ibu','p12','p13',[],true,'6281260000009','Kisaran'),
+    P('p15','Rafi Ahmad','Rafi (saya)','L','sepupu','ayah','p6','p7',[],true,'6281260000010','Jakarta'),
+    P('p16','Dinda Putri','Dinda','P','sepupu','ayah','p6','p7',[],true,'6281260000011','Medan'),
+    P('p17','Raka Pratama','Raka','L','sepupu','ayah','p8','p9',[],true,'6281260000012','Binjai'),
+    P('p18','Dina Safitri','Kak Dina','P','sepupu','ayah','p8','p9',['p19'],true,'6281260000013','Medan'),
+    P('p19','Andi Saputra','Bang Andi','L','sepupu','ayah','','',['p18'],true,'6281260000014','Medan'),
+    P('p20','Aisyah Putri','Aisyah','P','anak','ayah','p19','p18',[],true,'','Medan'),
+    P('p21','Zahra Amalia','Zahra','P','sepupu','ayah','','p10',[],true,'6281260000015','Tebing Tinggi'),
+    P('p22','Faisal Akbar','Faisal','L','sepupu','ayah','p11','',[],true,'6281260000016','Pekanbaru'),
+    P('p23','Salsabila','Salsa','P','sepupu','ibu','p14','',[],true,'6281260000017','Kisaran')
+  ]};
+}
+
+/* ===== Penyimpanan localStorage ===== */
+function load(){
+  try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d&&Array.isArray(d.people)){d.people=d.people.map(norm);d.contacted=d.contacted||{};return d}}}catch(e){}
+  return sample();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Penyimpanan penuh. Backup data lalu hapus beberapa foto.')}}
+
+/* ===== Avatar (foto atau inisial berwarna) ===== */
+function avatar(p,sz){
+  const cols=['#0f766e','#b45309','#7c3aed','#be123c','#1d4ed8','#4d7c0f'];
+  const c=cols[[...String(p.id)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%6];
+  const ini=String(p.name||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  const st='width:'+sz+'px;height:'+sz+'px';
+  return p.photo?`<img class="av" style="${st}" src="${p.photo}" alt="">`:`<div class="av" style="${st};background:${c};font-size:${Math.round(sz*.38)}px">${esc(ini)}</div>`;
+}
+
+/* ===== Tab 1: Pohon silsilah ===== */
+function card(p,small){
+  const rip=p.alive?'':`<span class="rib">🎗 Almarhum${p.g==='P'?'ah':''}</span>`;
+  return `<div class="pc${p.alive?'':' dead'}">${avatar(p,small?40:48)}<div class="inf"><b>${esc(p.name)}</b><small>${esc(p.nick)}${p.nick?' · ':''}${GEN[p.gen]}</small>${p.city?'<small>📍 '+esc(p.city)+'</small>':''}${rip}</div><button class="ib" data-a="edit" data-id="${p.id}" aria-label="Edit ${esc(p.name)}">✏️</button></div>`;
+}
+/* Satu node = seseorang + cabang per pasangan (Istri ke-1, ke-2, ...) beserta anak dari pasangan itu.
+   Anak dicocokkan lewat ayah(f) & ibu(m), sehingga keturunan istri 1 dan istri 2 tidak tercampur. */
+function node(p,d,shown){
+  shown.add(p.id);
+  const sps=p.sp.map(get).filter(Boolean);
+  const kids=S.people.filter(c=>c.f===p.id||c.m===p.id);
+  const used=new Set();
+  const blocks=sps.map((s,i)=>{
+    shown.add(s.id);
+    const k=kids.filter(c=>(c.f===p.id&&c.m===s.id)||(c.m===p.id&&c.f===s.id));
+    k.forEach(c=>used.add(c.id));
+    return{s,k,lbl:(p.g==='L'?'Istri':'Suami')+(sps.length>1?' ke-'+(i+1):'')};
+  });
+  const rest=kids.filter(c=>!used.has(c.id));
+  if(rest.length)blocks.push({s:null,k:rest,lbl:sps.length?'Anak (pasangan tidak tercatat)':'Keturunan'});
+  let h='<div class="nd">'+card(p);
+  if(blocks.length){
+    const open=!collapsed.has(p.id);
+    h+=`<button class="tg" data-a="tog" data-id="${p.id}">${open?'▾ Sembunyikan':'▸ Tampilkan'} cabang (${kids.length} anak)</button>`;
+    if(open)h+=blocks.map(b=>`<div class="br"><div class="lb">${b.lbl}</div>${b.s?card(b.s,1):''}${b.k.length&&d<15?'<div class="kd">'+b.k.map(c=>shown.has(c.id)?'':node(c,d+1,shown)).join('')+'</div>':''}</div>`).join('');
+  }
+  return h+'</div>';
+}
+function treeHtml(){
+  const shown=new Set();
+  // akar = anggota jalur ini tanpa orang tua tercatat; urut dari generasi tertua
+  const roots=S.people.filter(p=>p.side===side&&!p.f&&!p.m).sort((a,b)=>RANK.indexOf(a.gen)-RANK.indexOf(b.gen));
+  const t=roots.map(p=>shown.has(p.id)?'':node(p,0,shown)).join('');
+  const sb=(k,l)=>`<button data-a="side" data-s="${k}" class="${side===k?'on':''}">${l}</button>`;
+  return `<div class="seg">${sb('ayah','👨 Jalur Ayah')}${sb('ibu','👩 Jalur Ibu')}${sb('lain','🤝 Kerabat Lain')}</div>
+  <div class="tb"><button class="pri" data-a="add">＋ Tambah Anggota</button></div>
+  ${t||'<div class="empty">'+(side==='lain'?'Belum ada kerabat di sini. Tambahkan satu per satu dan isi keterangan hubungannya (mis. om dari nenek).':'Belum ada anggota di jalur ini. Tambahkan lewat tombol di atas.')+'</div>'}`;
+}
+
+/* ===== Bagan pohon visual (menggantikan tampilan akordeon di atas) ===== */
+let zm=1,ctr=1;   // zm = zoom bagan, ctr = pusatkan scroll ke akar pohon
+function tcard(p,lbl){
+  const rip=p.alive?'':'<span class="rib">🎗 Almarhum'+(p.g==='P'?'ah':'')+'</span>';
+  return `<div class="tc${p.alive?'':' dead'}" data-a="edit" data-id="${p.id}" role="button" tabindex="0">${lbl?'<em>'+lbl+'</em>':''}${avatar(p,52)}<b>${esc(p.nick||p.name)}</b><small>${esc(p.name)}</small>${p.rel?'<small><i>'+esc(p.rel)+'</i></small>':''}${p.city?'<small>📍 '+esc(p.city)+'</small>':''}${rip}</div>`;
+}
+/* Satu <li> = satu orang (+ pasangan di sebelahnya) dengan anak-anak di bawahnya.
+   Jika punya lebih dari satu pasangan (poligami), tiap istri/suami menjadi cabang sendiri
+   berlabel "Istri ke-1", "Istri ke-2", ... dan anaknya tergantung di bawah masing-masing. */
+function tnode(p,d,shown){
+  shown.add(p.id);
+  const sps=p.sp.map(get).filter(Boolean);
+  sps.forEach(s=>shown.add(s.id));
+  const kids=S.people.filter(c=>c.f===p.id||c.m===p.id);
+  const open=!collapsed.has(p.id)&&d<15;
+  const kid=c=>shown.has(c.id)?'':tnode(c,d+1,shown);
+  const tg=kids.length?`<button class="tgl" data-a="tog" data-id="${p.id}">${open?'▾':'▸'} ${kids.length} anak</button>`:'';
+  const role=p.g==='L'?'Istri':'Suami';
+  if(sps.length>1){
+    const used=new Set();
+    let lis=sps.map((s,i)=>{
+      const k=kids.filter(c=>(c.f===p.id&&c.m===s.id)||(c.m===p.id&&c.f===s.id));
+      k.forEach(c=>used.add(c.id));
+      return `<li>${tcard(s,role+' ke-'+(i+1))}${k.length?'<ul>'+k.map(kid).join('')+'</ul>':''}</li>`;
+    }).join('');
+    const rest=kids.filter(c=>!used.has(c.id));
+    if(rest.length)lis+=`<li><div class="mar">Anak lain</div><ul>${rest.map(kid).join('')}</ul></li>`;
+    return `<li><div class="cp">${tcard(p)}</div>${tg}${open?'<ul>'+lis+'</ul>':''}</li>`;
+  }
+  const sp=sps[0];
+  return `<li><div class="cp">${tcard(p)}${sp?tcard(sp,role):''}</div>${tg}${open&&kids.length?'<ul>'+kids.map(kid).join('')+'</ul>':''}</li>`;
+}
+function treeHtml(){
+  const shown=new Set();
+  const roots=S.people.filter(p=>p.side===side&&!p.f&&!p.m).sort((a,b)=>RANK.indexOf(a.gen)-RANK.indexOf(b.gen));
+  const ts=roots.map(p=>shown.has(p.id)?'':tnode(p,0,shown)).filter(Boolean);const t=ts.join('');
+  // Kerabat Lain: tiap orang yang tidak saling berhubungan digambar sebagai pohon terpisah
+  const body=side==='lain'?ts.map(x=>'<ul>'+x+'</ul>').join(''):'<ul>'+t+'</ul>';
+  const sb=(k,l)=>`<button data-a="side" data-s="${k}" class="${side===k?'on':''}">${l}</button>`;
+  return `<div class="seg">${sb('ayah','👨 Jalur Ayah')}${sb('ibu','👩 Jalur Ibu')}${sb('lain','🤝 Kerabat Lain')}</div>
+  <div class="tb"><button class="pri" data-a="add">＋ Tambah Anggota</button><button class="sec" data-a="zm" data-d="-.15" aria-label="Perkecil">➖</button><button class="sec" data-a="zm" data-d=".15" aria-label="Perbesar">➕</button></div>
+  <p class="hint">Geser bagan ke kiri/kanan untuk melihat seluruh cabang. Ketuk kartu untuk mengedit.</p>
+  ${t?`<div class="tw"><div class="tr" style="zoom:${zm}">${body}</div></div>`:'<div class="empty">'+(side==='lain'?'Belum ada kerabat di sini. Tambahkan satu per satu dan isi keterangan hubungannya (mis. om dari nenek).':'Belum ada anggota di jalur ini. Tambahkan lewat tombol di atas.')+'</div>'}`;
+}
+
+/* ===== Tab 2: Kontak Lebaran ===== */
+function waNum(w){let n=String(w||'').replace(/\D/g,'');if(n.startsWith('0'))n='62'+n.slice(1);else if(n.startsWith('8'))n='62'+n;return n}
+function contactList(){
+  const al=S.people.filter(p=>p.alive);
+  const done=al.filter(p=>S.contacted[p.id]).length;
+  const ql=q.toLowerCase();
+  const list=al.filter(p=>(!fg||p.gen===fg)&&(!ql||(p.name+' '+p.nick+' '+p.city).toLowerCase().includes(ql)))
+    .sort((a,b)=>RANK.indexOf(a.gen)-RANK.indexOf(b.gen)||a.name.localeCompare(b.name));
+  const pct=al.length?Math.round(done/al.length*100):0;
+  let h=`<div class="pg"><b>${done}/${al.length}</b> kerabat sudah dihubungi (${pct}%)<div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  h+=list.map(p=>{
+    const n=waNum(p.wa);
+    const msg=encodeURIComponent('Assalamualaikum '+(p.nick||p.name)+', Taqabbalallahu minna wa minkum. Selamat Hari Raya Idul Fitri, mohon maaf lahir dan batin 🙏');
+    const ok=!!S.contacted[p.id];
+    return `<div class="ct${ok?' ok':''}">${avatar(p,44)}<div class="inf"><b>${esc(p.name)}</b><small>${esc(p.nick)}${p.nick?' · ':''}${GEN[p.gen]}${p.city?' · 📍 '+esc(p.city):''}</small>
+    <div class="ac">${n?`<a class="bt wa" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${msg}">💬 Chat WhatsApp</a><a class="bt" href="tel:+${n}">📞 Telepon</a>`:'<small>Nomor belum diisi</small>'}
+    <label class="ck"><input type="checkbox" data-a="chk" data-id="${p.id}" ${ok?'checked':''}> Sudah dihubungi</label></div></div></div>`;
+  }).join('')||'<div class="empty">Tidak ada kerabat yang cocok.</div>';
+  return h;
+}
+function contactsHtml(){
+  return `<div class="f2"><input id="qs" type="search" placeholder="Cari nama / domisili..." value="${esc(q)}"><select id="fg"><option value="">Semua generasi</option>${Object.entries(GEN).map(([k,l])=>`<option value="${k}"${fg===k?' selected':''}>${l}</option>`).join('')}</select></div>
+  <div id="clist">${contactList()}</div>
+  <div style="margin-top:12px"><button class="sec" data-a="rstchk" style="width:100%">↺ Reset centang (Lebaran tahun depan)</button></div>`;
+}
+
+/* ===== Tab 3: Kelola data ===== */
+function manageHtml(){
+  const kb=Math.round(JSON.stringify(S).length/1024);
+  return `<div class="card"><h3>Backup data (.json)</h3><p>Simpan seluruh silsilah, foto, dan centang kontak ke satu file.</p><button class="pri" data-a="exp">⬇ Export Data</button></div>
+  <div class="card"><h3>Restore data</h3><p>Ganti data saat ini dengan file backup .json.</p><button class="sec" data-a="imp">⬆ Import Data</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
+  <div class="card"><h3>Reset ke data contoh</h3><p>Menghapus semua data Anda dan memuat keluarga contoh. Backup dulu bila perlu.</p><button class="dng" data-a="rst">Reset ke Data Contoh</button></div>
+  <div class="empty">${S.people.length} anggota · data tersimpan ±${kb} KB di browser ini</div>`;
+}
+function exportData(){
+  const b=new Blob([JSON.stringify({app:'silsilah-lebaran',v:1,exported:new Date().toISOString(),people:S.people,contacted:S.contacted})],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='silsilah-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+function importData(f){
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);
+      if(!d||!Array.isArray(d.people))throw new Error('format');
+      if(!confirm('Data saat ini akan diganti isi file. Lanjutkan?'))return;
+      S={people:d.people.filter(p=>p&&p.id&&p.name).map(norm),contacted:(d.contacted&&typeof d.contacted==='object')?d.contacted:{}};
+      save();render();toast('Import berhasil');
+    }catch(e){toast('File tidak valid. Pilih file backup .json dari aplikasi ini.')}
+  };
+  r.readAsText(f);
+}
+
+/* ===== Kompresi foto di sisi client (Canvas) -> JPEG ±50KB ===== */
+function compress(file){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();r.onerror=rej;
+    r.onload=()=>{
+      const im=new Image();im.onerror=rej;
+      im.onload=()=>{
+        let max=320,qual=.8,out='';
+        for(let i=0;i<8;i++){
+          const sc=Math.min(1,max/Math.max(im.width,im.height));
+          const c=document.createElement('canvas');
+          c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));
+          c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+          out=c.toDataURL('image/jpeg',qual);
+          if(out.length*.75<=51200)break;   // target <= 50KB
+          qual=Math.max(.4,qual-.1);max*=.85;
+        }
+        res(out);
+      };
+      im.src=r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+/* ===== Form tambah / edit ===== */
+const opts=(arr,sel,blank)=>`<option value="">${blank}</option>`+arr.map(x=>`<option value="${x.id}"${x.id===sel?' selected':''}>${esc(x.name)}${x.nick?' ('+esc(x.nick)+')':''}</option>`).join('');
+const so=(o,v)=>Object.entries(o).map(([k,l])=>`<option value="${k}"${k===v?' selected':''}>${l}</option>`).join('');
+function spRow(sel){
+  return `<div class="sr"><select class="sps">${opts(S.people.filter(x=>x.id!==editId),sel,'— pilih pasangan —')}</select><button type="button" class="ib" data-a="rmsp" aria-label="Hapus pasangan">✕</button></div>`;
+}
+function updPv(){
+  const nm=($('#fn')&&$('#fn').value)||'?';
+  $('#pv').innerHTML=avatar({id:'x'+editId,name:nm,photo:tmpPhoto},64);
+}
+function openForm(id){
+  editId=id;
+  const p=id?get(id):{name:'',nick:'',g:'L',gen:side==='lain'?'lain':'sepupu',side:side,f:'',m:'',sp:[],alive:true,wa:'',city:'',photo:''};
+  tmpPhoto=p.photo||'';
+  $('#md').innerHTML=`<div class="sheet"><h2 style="font-size:17px">${id?'Edit':'Tambah'} Anggota</h2>
+  <label>Foto profil (dikompres otomatis ±50KB)</label>
+  <div class="pv"><div id="pv"></div><div><input type="file" id="ff" accept="image/*"><button type="button" class="sec" data-a="rmphoto" style="margin-top:6px;padding:5px 10px;font-size:12px">Hapus foto</button></div></div>
+  <label>Nama lengkap *</label><input id="fn" value="${esc(p.name)}">
+  <label>Nama panggilan / sapaan</label><input id="fk" value="${esc(p.nick)}" placeholder="Kakek, Pakcik, Makwo..."><label>Keterangan hubungan (opsional)</label><input id="fr" value="${esc(p.rel||'')}" placeholder="Mis. om dari nenek, kenalan di kampung">
+  <div class="f2"><div><label>Jenis kelamin</label><select id="fgd">${so({L:'Laki-laki',P:'Perempuan'},p.g)}</select></div>
+  <div><label>Status</label><select id="fa">${so({h:'Masih hidup',w:'Almarhum/ah'},p.alive?'h':'w')}</select></div></div>
+  <div class="f2"><div><label>Generasi</label><select id="fge">${so(GEN,p.gen)}</select></div>
+  <div><label>Jalur keluarga</label><select id="fs">${so({ayah:'Jalur Ayah',ibu:'Jalur Ibu',lain:'Kerabat Lain'},p.side)}</select></div></div>
+  <div class="f2"><div><label>Ayah kandung</label><select id="fb">${opts(S.people.filter(x=>x.g==='L'&&x.id!==id),p.f,'— tidak tercatat —')}</select></div>
+  <div><label>Ibu kandung</label><select id="fi">${opts(S.people.filter(x=>x.g==='P'&&x.id!==id),p.m,'— tidak tercatat —')}</select></div></div>
+  <label>Pasangan (urutan = istri/suami ke-1, ke-2, ...). Tambahkan dulu orangnya ke daftar.</label>
+  <div id="sps">${p.sp.map(spRow).join('')}</div>
+  <button type="button" class="sec" data-a="addsp" style="padding:6px 10px;font-size:13px">＋ Tambah pasangan</button>
+  <div class="f2"><div><label>Nomor WhatsApp (628xxx)</label><input id="fw" inputmode="tel" value="${esc(p.wa)}" placeholder="62812xxxxxxx"></div>
+  <div><label>Domisili / kota</label><input id="fc" value="${esc(p.city)}"></div></div>
+  <div class="acts"><button class="pri" data-a="save">Simpan</button><button class="sec" data-a="cancel">Batal</button>${id?'<button class="dng" data-a="del">Hapus</button>':''}</div></div>`;
+  $('#md').classList.add('show');updPv();
+}
+function closeForm(){$('#md').classList.remove('show');$('#md').innerHTML=''}
+function saveForm(){
+  const name=$('#fn').value.trim();
+  if(!name){toast('Nama lengkap wajib diisi');return}
+  const sp=[...new Set([...document.querySelectorAll('.sps')].map(s=>s.value).filter(Boolean))];
+  const o={id:editId||uid(),name,nick:$('#fk').value.trim(),rel:$('#fr').value.trim(),g:$('#fgd').value,gen:$('#fge').value,side:$('#fs').value,
+    f:$('#fb').value,m:$('#fi').value,sp,alive:$('#fa').value==='h',wa:$('#fw').value.trim(),city:$('#fc').value.trim(),photo:tmpPhoto};
+  const i=S.people.findIndex(x=>x.id===o.id);
+  if(i>=0)S.people[i]=o;else S.people.push(o);
+  // sinkronkan relasi pasangan dua arah
+  S.people.forEach(x=>{
+    if(x.id===o.id)return;
+    const has=x.sp.includes(o.id),want=sp.includes(x.id);
+    if(want&&!has)x.sp.push(o.id);
+    if(!want&&has)x.sp=x.sp.filter(z=>z!==o.id);
+  });
+  save();closeForm();render();toast('Tersimpan');
+}
+function delP(){
+  const p=get(editId);
+  if(!p||!confirm('Hapus '+p.name+'? Relasinya dengan anggota lain akan dilepas.'))return;
+  S.people=S.people.filter(x=>x.id!==editId);
+  S.people.forEach(x=>{if(x.f===editId)x.f='';if(x.m===editId)x.m='';x.sp=x.sp.filter(z=>z!==editId)});
+  delete S.contacted[editId];
+  save();closeForm();render();
+}
+
+/* ===== Render & event ===== */
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  const w0=$('.tw'),sl=w0?w0.scrollLeft:null;
+  $('#main').innerHTML=tab==='tree'?treeHtml():tab==='contacts'?contactsHtml():manageHtml();
+  const w=$('.tw');
+  if(w)w.scrollLeft=(sl!==null&&!ctr)?sl:(w.scrollWidth-w.clientWidth)/2;   // pertama kali: tengah (akar pohon)
+  ctr=0;
+}
+document.addEventListener('click',e=>{
+  if(e.target.id==='md'){closeForm();return}
+  const el=e.target.closest('[data-a]');if(!el)return;
+  const a=el.dataset.a,id=el.dataset.id;
+  if(a==='tab'){tab=el.dataset.t;render();scrollTo(0,0)}
+  else if(a==='side'){side=el.dataset.s;ctr=1;render()}
+  else if(a==='zm'){zm=Math.min(1.4,Math.max(.5,zm+Number(el.dataset.d)));render()}
+  else if(a==='tog'){collapsed.has(id)?collapsed.delete(id):collapsed.add(id);render()}
+  else if(a==='add')openForm('');
+  else if(a==='edit')openForm(id);
+  else if(a==='addsp')$('#sps').insertAdjacentHTML('beforeend',spRow(''));
+  else if(a==='rmsp')el.parentElement.remove();
+  else if(a==='rmphoto'){tmpPhoto='';updPv()}
+  else if(a==='save')saveForm();
+  else if(a==='del')delP();
+  else if(a==='cancel')closeForm();
+  else if(a==='exp')exportData();
+  else if(a==='imp')$('#impf').click();
+  else if(a==='rst'){if(confirm('Semua data diganti data contoh. Lanjutkan?')){S=sample();save();render();toast('Data contoh dimuat')}}
+  else if(a==='rstchk'){if(confirm('Hapus semua tanda "Sudah dihubungi"?')){S.contacted={};save();$('#clist').innerHTML=contactList()}}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='qs'){q=e.target.value;$('#clist').innerHTML=contactList()}
+  else if(e.target.id==='fn'&&$('#pv'))updPv();
+});
+document.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.id==='fg'){fg=t.value;$('#clist').innerHTML=contactList()}
+  else if(t.dataset.a==='chk'){if(t.checked)S.contacted[t.dataset.id]=1;else delete S.contacted[t.dataset.id];save();$('#clist').innerHTML=contactList()}
+  else if(t.id==='ff'&&t.files[0]){try{tmpPhoto=await compress(t.files[0]);updPv()}catch(x){toast('Foto gagal diproses')}}
+  else if(t.id==='impf'&&t.files[0]){importData(t.files[0]);t.value=''}
+});
+
+/* ===== Mulai ===== */
+S=load();save();render();
+</script>
+</body>
+</html>
